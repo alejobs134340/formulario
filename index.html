@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produtos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <section id="telaCadastro" class="card">
+            <h2>CADASTRO DE PRODUTOS</h2>
+            <form id="formCadastro">
+                <div class="form-layout">
+                    <div class="form-inputs">
+                        <div class="form-group">
+                            <label>Código:</label>
+                            <input type="text" id="cadCodigo" readonly placeholder="Código do produto">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Produto:</label>
+                            <input type="text" id="cadNome" placeholder="Nome do produto" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Descrição:</label>
+                            <textarea id="cadDescricao" rows="3" placeholder="Descrição do produto" required></textarea>
+                        </div>
+
+                        <div class="form-group flex-row">
+                            <div class="input-half">
+                                <label>Preço:</label>
+                                <input type="text" id="cadPreco" placeholder="R$" required>
+                            </div>
+                            <div class="input-half">
+                                <label>Foto:</label>
+                                <input type="text" id="cadFoto" maxlength="10" placeholder="Imagem do produto" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-preview">
+                        <div class="img-box">
+                            <img id="imgPreviewCad" src="" alt="Foto" class="hidden">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-success">Cadastrar Produto</button>
+                    <button type="button" id="btnCancelarCad" class="btn btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="telaListagem" class="card hidden">
+            <h2>LISTA DE PRODUTOS</h2>
+            <div class="actions-bar">
+                <button id="btnIrParaCadastro" class="btn btn-success">Cadastrar Produto</button>
+            </div>
+
+            <table id="tabelaProdutos">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Produto</th>
+                        <th>Descrição</th>
+                        <th class="col-acoes"></th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyProdutos">
+                </tbody>
+            </table>
+        </section>
+
+        <section id="telaAlteracao" class="card hidden">
+            <h2>ALTERAÇÃO DE PRODUTO</h2>
+            <form id="formAlteracao">
+                <div class="form-layout">
+                    <div class="form-inputs">
+                        <div class="form-group inline-display">
+                            <label>Código:</label>
+                            <strong id="altCodigoTexto"></strong>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Produto:</label>
+                            <input type="text" id="altNome" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Descrição:</label>
+                            <textarea id="altDescricao" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-group flex-row">
+                            <div class="input-half">
+                                <label>Preço:</label>
+                                <input type="text" id="altPreco" required>
+                            </div>
+                            <div class="input-half">
+                                <label>Foto:</label>
+                                <input type="text" id="altFoto" maxlength="10" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-preview">
+                        <div class="img-box">
+                            <img id="imgPreviewAlt" src="" alt="Foto">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-success">Salvar alterações</button>
+                    <button type="button" id="btnCancelarAlt" class="btn btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="telaExclusao" class="card hidden">
+            <h2>EXCLUSÃO DE PRODUTOS</h2>
+
+            <div class="exclusao-detalhes">
+                <div class="img-box">
+                    <img id="excFoto" src="" alt="Foto">
+                </div>
+                <div class="exclusao-info">
+                    <p><strong>Código:</strong> <span id="excCodigo"></span></p>
+                    <p><strong>Produto:</strong> <span id="excNome"></span></p>
+                    <p><strong>Descrição:</strong> <span id="excDescricao"></span></p>
+                    <p><strong>Preço:</strong> R$ <span id="excPreco"></span></p>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" id="btnConfirmarExclusao" class="btn btn-danger">OK</button>
+                <button type="button" id="btnCancelarExclusao" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="java.js"></script>
+</body>
+
+</html>
